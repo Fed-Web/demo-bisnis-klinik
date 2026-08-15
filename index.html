@@ -112,8 +112,12 @@
   .hero { min-height: 100vh; }
   @supports (min-height: 100svh) { .hero { min-height: 100svh; } }
 
+  /* Lapisan paling atas di tiap scrim adalah ramp tepi: sisi atas melebur ke
+     warna section sebelumnya, sisi bawah ke warna section sesudahnya, supaya
+     batas antar section tidak terbaca sebagai garis. */
   .hero-scrim {
     background:
+      linear-gradient(to top, #0A1E31 0%, rgba(10,30,49,0) 210px),
       linear-gradient(to right,
         rgba(8,24,40,.93) 0%, rgba(8,24,40,.86) 32%,
         rgba(8,24,40,.55) 62%, rgba(8,24,40,.28) 100%),
@@ -121,29 +125,77 @@
   }
   @media (max-width: 767px) {
     .hero-scrim {
-      background: linear-gradient(to top,
-        rgba(8,24,40,.94) 12%, rgba(8,24,40,.82) 52%, rgba(8,24,40,.62) 100%);
+      background:
+        linear-gradient(to top, #0A1E31 0%, rgba(10,30,49,0) 170px),
+        linear-gradient(to top,
+          rgba(8,24,40,.94) 12%, rgba(8,24,40,.82) 52%, rgba(8,24,40,.62) 100%);
     }
   }
 
-  /* Scrim band tengah — teks di kanan, jadi gelapnya dari kanan */
+  /* Band tengah — muncul dari putih di atas, melebur ke navy Hasil di bawah */
   .band-scrim {
-    background: linear-gradient(to left,
-      rgba(8,24,40,.94) 0%, rgba(8,24,40,.86) 38%,
-      rgba(8,24,40,.5) 72%, rgba(8,24,40,.25) 100%);
+    background:
+      linear-gradient(to bottom, #FFFFFF 0%, rgba(255,255,255,0) 120px),
+      linear-gradient(to top, #0E3A5F 0%, rgba(14,58,95,0) 140px),
+      linear-gradient(to left,
+        rgba(8,24,40,.94) 0%, rgba(8,24,40,.86) 38%,
+        rgba(8,24,40,.5) 72%, rgba(8,24,40,.25) 100%);
   }
   @media (max-width: 767px) {
-    .band-scrim { background: rgba(8,24,40,.88); }
+    .band-scrim {
+      background:
+        linear-gradient(to bottom, #FFFFFF 0%, rgba(255,255,255,0) 90px),
+        linear-gradient(to top, #0E3A5F 0%, rgba(14,58,95,0) 110px),
+        linear-gradient(rgba(8,24,40,.88), rgba(8,24,40,.88));
+    }
   }
 
-  /* Scrim band penutup — teks di kiri */
+  /* Band penutup — muncul dari putih, melebur ke warna footer */
   .cta-scrim {
-    background: linear-gradient(to right,
-      rgba(8,24,40,.94) 0%, rgba(8,24,40,.85) 42%,
-      rgba(8,24,40,.55) 75%, rgba(8,24,40,.3) 100%);
+    background:
+      linear-gradient(to bottom, #FFFFFF 0%, rgba(255,255,255,0) 120px),
+      linear-gradient(to top, #0F1B27 0%, rgba(15,27,39,0) 150px),
+      linear-gradient(to right,
+        rgba(8,24,40,.94) 0%, rgba(8,24,40,.85) 42%,
+        rgba(8,24,40,.55) 75%, rgba(8,24,40,.3) 100%);
   }
   @media (max-width: 767px) {
-    .cta-scrim { background: rgba(8,24,40,.9); }
+    .cta-scrim {
+      background:
+        linear-gradient(to bottom, #FFFFFF 0%, rgba(255,255,255,0) 90px),
+        linear-gradient(to top, #0F1B27 0%, rgba(15,27,39,0) 120px),
+        linear-gradient(rgba(8,24,40,.9), rgba(8,24,40,.9));
+    }
+  }
+
+  /* ── Transisi antar section ──────────────────────────────────────────
+     Band terang dimulai dan diakhiri dengan warna tetangganya; band navy
+     melandai keluar ke putih. Tinggi ramp dipatok dalam px, bukan persen,
+     supaya selalu lebih pendek dari padding section — jadi tidak pernah
+     menabrak teks berapa pun tinggi section-nya. */
+  .tz { position: relative; }
+  .tz > * { position: relative; z-index: 1; }
+  .tz::before, .tz::after {
+    content: ''; position: absolute; left: 0; right: 0; z-index: 0;
+    height: clamp(64px, 7vw, 112px); pointer-events: none;
+  }
+  .tz::before { top: 0; }
+  .tz::after  { bottom: 0; }
+
+  .tz-light::before { background: linear-gradient(to bottom, #FFFFFF, #F2F6FA); }
+  .tz-light::after  { background: linear-gradient(to bottom, #F2F6FA, #FFFFFF); }
+
+  /* Section tepat di bawah hero — masuknya dari gelap, bukan dari putih */
+  .tz-fromdark::before {
+    background: linear-gradient(to bottom,
+      #0A1E31 0%, #16456B 28%, #4E80A8 58%, #B4CCE0 83%, #F2F6FA 100%);
+  }
+
+  /* Band navy pekat — keluar melandai ke putih lewat keluarga biru */
+  .tz-deep::after {
+    height: clamp(88px, 9vw, 160px);
+    background: linear-gradient(to bottom,
+      #0E3A5F 0%, #16548A 30%, #4C8BBB 58%, #A8CBE3 80%, #E6F0F8 93%, #FFFFFF 100%);
   }
 
   /* ── FOTO ─────────────────────────────────────────────────────────────
@@ -325,7 +377,7 @@
   </section>
 
   <!-- ══ 01 · PENDEKATAN — keberatan → jawaban, bukan kartu fitur ══ -->
-  <section id="pendekatan" class="bg-mist">
+  <section id="pendekatan" class="tz tz-light tz-fromdark bg-mist">
     <div class="mx-auto max-w-shell px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-32">
       <div class="grid gap-14 lg:grid-cols-12 lg:gap-16">
 
@@ -504,8 +556,9 @@
   </section>
 
   <!-- ══ 03 · HASIL — before/after di band navy ══ -->
-  <section id="hasil" class="bg-brand text-white">
-    <div class="mx-auto max-w-shell px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-32">
+  <section id="hasil" class="tz tz-deep bg-brand text-white">
+    <!-- Padding bawah sengaja lebih besar: memberi ruang untuk ramp navy → putih -->
+    <div class="mx-auto max-w-shell px-5 pb-40 pt-20 sm:px-8 sm:pb-44 sm:pt-24 lg:px-12 lg:pb-52 lg:pt-32">
 
       <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -652,7 +705,7 @@
   </section>
 
   <!-- ══ 05 · CERITA PASIEN — kutipan berbeda bobot, bukan carousel ══ -->
-  <section class="bg-mist">
+  <section class="tz tz-light bg-mist">
     <div class="mx-auto max-w-shell px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-32">
 
       <p class="numeral" aria-hidden="true" data-reveal>05</p>
@@ -798,7 +851,7 @@
   </section>
 
   <!-- ══ 07 · FAQ ══ -->
-  <section class="bg-mist">
+  <section class="tz tz-light bg-mist">
     <div class="mx-auto max-w-shell px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
       <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
 
