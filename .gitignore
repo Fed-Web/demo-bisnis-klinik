@@ -1,0 +1,15 @@
+# Catatan internal, brief desain, dan data pribadi — jangan pernah ter-commit.
+# Riwayat git bersifat menambah: menghapus lewat commit baru tidak menghilangkan
+# isinya dari commit-commit sebelumnya. Pencegahan di depan satu-satunya yang bekerja.
+*.local.md
+design.md
+.env
+.env.*
+
+# Aset kerja: kandidat foto yang sudah ditolak, tidak perlu ikut repo
+img/kandidat/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store

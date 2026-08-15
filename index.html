@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Padma Dental Studio — Klinik gigi untuk yang sudah lama menunda | Jakarta Selatan</title>
+<meta name="description" content="Klinik gigi di Jakarta Selatan yang dirancang untuk pasien dengan dental anxiety. Estimasi biaya tertulis sebelum tindakan, foto intraoral ditampilkan di depan Anda, dan Anda boleh minta berhenti kapan saja.">
+<link rel="canonical" href="https://padmadental.id/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Padma Dental Studio">
+<meta property="og:url" content="https://padmadental.id/">
+<meta property="og:title" content="Padma Dental Studio — Klinik gigi untuk yang sudah lama menunda">
+<meta property="og:description" content="Kami jelaskan setiap langkah sebelum menyentuh apa pun — termasuk berapa biayanya. Klinik gigi Jakarta Selatan.">
+<meta property="og:image" content="https://padmadental.id/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Padma Dental Studio — Klinik gigi untuk yang sudah lama menunda">
+<meta name="twitter:description" content="Kami jelaskan setiap langkah sebelum menyentuh apa pun — termasuk berapa biayanya.">
+<meta name="twitter:image" content="https://padmadental.id/og-cover.jpg">
+<meta name="theme-color" content="#0E3A5F">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Plus+Jakarta+Sans:wght@300..800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-klinik.jpg">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  document.documentElement.classList.add('has-js');
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          /* Putih dominan di badan halaman; navy dipakai untuk band gelap dan
+             scrim di atas foto. Birunya sengaja navy, bukan cyan medis —
+             warna itu pusat gravitasi template klinik generik. */
+          mist:    '#F2F6FA',
+          tint:    '#E3EDF6',
+          ink:     '#0F1B27',
+          inksoft: '#586674',
+          brand:   '#0E3A5F',
+          brand2:  '#154C7A',
+          accent:  '#1667A6',
+          sky:     '#B7CDE0',
+        },
+        fontFamily: {
+          display: ['Fraunces', 'Georgia', 'serif'],
+          sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        },
+        maxWidth: { shell: '80rem' },
+      }
+    }
+  }
+</script>
+
+<style>
+  :root { color-scheme: light; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: #FFFFFF;
+    color: #0F1B27;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Fraunces dengan SOFT/WONK dimatikan — serif tegas & rapi, bukan yang
+     hangat-melengkung. Permukaan halaman dibiarkan polos supaya terbaca bersih. */
+  .font-display { font-variation-settings: 'SOFT' 0, 'WONK' 0; letter-spacing: -0.022em; }
+  /* .eyebrow sengaja tidak mengatur warna — warnanya ditentukan di markup,
+     karena label ini dipakai di atas latar putih maupun di atas band gelap. */
+  .eyebrow {
+    font-size: .6875rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+  }
+  .tnum { font-variant-numeric: tabular-nums; }
+  .balance { text-wrap: balance; }
+
+  /* ── NAV ──────────────────────────────────────────────────────────────
+     Melayang transparan di atas hero, lalu berubah jadi putih solid begitu
+     hero terlewat. Warna dikelola di CSS supaya transisinya satu kesatuan. */
+  .nav {
+    color: #FFFFFF; background: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background-color .4s ease, border-color .4s ease, backdrop-filter .4s ease;
+  }
+  .nav .nav-link { color: rgba(255,255,255,.78); transition: color .3s ease; }
+  .nav .nav-link:hover { color: #FFFFFF; }
+  .nav .nav-tel  { color: #FFFFFF; }
+  .nav .nav-cta  { background: #FFFFFF; color: #0E3A5F; }
+  .nav .nav-cta:hover { background: #E3EDF6; }
+  .nav .mark-a   { fill: #FFFFFF; }
+  .nav .mark-b   { fill: #7FC0E8; }
+
+  .nav-solid {
+    color: #0F1B27; background: rgba(255,255,255,.92);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: rgba(15,27,39,.10);
+  }
+  .nav-solid .nav-link { color: #586674; }
+  .nav-solid .nav-link:hover { color: #0F1B27; }
+  .nav-solid .nav-tel { color: #0F1B27; }
+  .nav-solid .nav-cta { background: #0E3A5F; color: #FFFFFF; }
+  .nav-solid .nav-cta:hover { background: #154C7A; }
+  .nav-solid .mark-a { fill: #0E3A5F; }
+  .nav-solid .mark-b { fill: #4EA8DE; }
+
+  /* ── HERO ─────────────────────────────────────────────────────────────
+     Foto mengisi satu layar penuh sebagai latar; teks duduk di atasnya.
+     Scrim navy dibuat lebih pekat di kiri (tempat teks) dan menipis ke kanan
+     supaya isi fotonya tetap terbaca. */
+  .hero { min-height: 100vh; }
+  @supports (min-height: 100svh) { .hero { min-height: 100svh; } }
+
+  .hero-scrim {
+    background:
+      linear-gradient(to right,
+        rgba(8,24,40,.93) 0%, rgba(8,24,40,.86) 32%,
+        rgba(8,24,40,.55) 62%, rgba(8,24,40,.28) 100%),
+      linear-gradient(to top, rgba(8,24,40,.75) 0%, rgba(8,24,40,0) 42%);
+  }
+  @media (max-width: 767px) {
+    .hero-scrim {
+      background: linear-gradient(to top,
+        rgba(8,24,40,.94) 12%, rgba(8,24,40,.82) 52%, rgba(8,24,40,.62) 100%);
+    }
+  }
+
+  /* Scrim band tengah — teks di kanan, jadi gelapnya dari kanan */
+  .band-scrim {
+    background: linear-gradient(to left,
+      rgba(8,24,40,.94) 0%, rgba(8,24,40,.86) 38%,
+      rgba(8,24,40,.5) 72%, rgba(8,24,40,.25) 100%);
+  }
+  @media (max-width: 767px) {
+    .band-scrim { background: rgba(8,24,40,.88); }
+  }
+
+  /* Scrim band penutup — teks di kiri */
+  .cta-scrim {
+    background: linear-gradient(to right,
+      rgba(8,24,40,.94) 0%, rgba(8,24,40,.85) 42%,
+      rgba(8,24,40,.55) 75%, rgba(8,24,40,.3) 100%);
+  }
+  @media (max-width: 767px) {
+    .cta-scrim { background: rgba(8,24,40,.9); }
+  }
+
+  /* ── FOTO ─────────────────────────────────────────────────────────────
+     Rasio dikunci lewat utility aspect-* dan tiap <img> punya width/height
+     eksplisit, jadi tidak ada layout shift saat gambar dimuat. */
+  .frame {
+    position: relative; overflow: hidden;
+    background: #EAF0F6;
+    border: 1px solid rgba(15,27,39,.10);
+  }
+  .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .zoom img { transition: transform .8s cubic-bezier(.2,.7,.3,1); }
+  @media (hover: hover) { .zoom:hover img { transform: scale(1.05); } }
+
+  /* Label Sebelum/Sesudah dicetak di atas foto lewat atribut data-ba */
+  .ba::after {
+    content: attr(data-ba);
+    position: absolute; left: 0; top: 0; padding: .4rem .6rem; z-index: 1;
+    font-size: .625rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: #0F1B27; background: rgba(255,255,255,.92);
+  }
+
+  /* Angka section raksasa sebagai elemen grafis, bukan sekadar penomoran */
+  .numeral {
+    font-family: Fraunces, Georgia, serif; font-variation-settings: 'SOFT' 0, 'WONK' 0;
+    font-size: clamp(4rem, 11vw, 8.5rem); font-weight: 300; line-height: .8;
+    color: rgba(15,27,39,.07); letter-spacing: -.04em;
+  }
+  .numeral-light { color: rgba(255,255,255,.13); }
+
+  .rule { border-top: 1px solid rgba(15,27,39,.11); }
+
+  /* Baris layanan — hover geser halus, terasa seperti daftar harga cetak */
+  .svc { transition: background-color .35s ease, padding-left .35s ease; }
+  @media (min-width: 768px) { .svc:hover { background-color: rgba(183,205,224,.22); padding-left: 1.25rem; } }
+
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .faq-plus { transform: rotate(45deg); }
+  .faq-plus { transition: transform .3s cubic-bezier(.2,.7,.3,1); }
+
+  .has-js [data-reveal] {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity .8s cubic-bezier(.2,.7,.3,1), transform .8s cubic-bezier(.2,.7,.3,1);
+  }
+  .has-js [data-reveal].is-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .has-js [data-reveal] { opacity: 1; transform: none; transition: none; }
+    .zoom img, .frame img { transition: none; }
+  }
+
+  ::selection { background: #0E3A5F; color: #FFFFFF; }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid #4EA8DE; outline-offset: 3px; border-radius: 2px;
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "name": "Padma Dental Studio",
+  "url": "https://padmadental.id/",
+  "description": "Klinik gigi di Jakarta Selatan yang dirancang untuk pasien dengan dental anxiety.",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "[ALAMAT LENGKAP — ISI SAAT SERAH TERIMA]",
+    "addressLocality": "Jakarta Selatan",
+    "addressRegion": "DKI Jakarta",
+    "postalCode": "[KODE POS]",
+    "addressCountry": "ID"
+  },
+  "telephone": "[NOMOR TELEPON KLINIK]",
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "20:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "17:00" }
+  ],
+  "areaServed": "Jakarta Selatan"
+}
+</script>
+</head>
+
+<body class="antialiased">
+
+<a href="#pendekatan" class="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:m-4 focus:rounded focus:bg-brand focus:px-4 focus:py-2 focus:text-white">Lompat ke konten</a>
+
+<!-- ══ NAV — melayang di atas hero, memutih setelah hero terlewat ══ -->
+<header id="nav" class="nav fixed inset-x-0 top-0 z-50">
+  <div class="mx-auto flex max-w-shell items-center justify-between gap-6 px-5 py-4 sm:px-8 lg:px-12">
+    <a href="#" class="flex items-center gap-2.5" aria-label="Padma Dental Studio, ke atas halaman">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+        <path class="mark-a" d="M16 3c3.4 4.2 5.1 8.3 5.1 12.3 0 5.3-2.4 9.6-5.1 13.7-2.7-4.1-5.1-8.4-5.1-13.7C10.9 11.3 12.6 7.2 16 3Z"/>
+        <path class="mark-b" d="M16 10.5c2.6 2.2 4 4.6 4 7.1 0 3.2-1.6 6-4 9-2.4-3-4-5.8-4-9 0-2.5 1.4-4.9 4-7.1Z"/>
+      </svg>
+      <span class="font-display text-[1.0625rem] font-semibold tracking-tight">Padma <span class="font-normal opacity-70">Dental</span></span>
+    </a>
+
+    <nav aria-label="Navigasi utama" class="hidden items-center gap-8 lg:flex">
+      <a href="#pendekatan" class="nav-link text-[.8125rem] font-medium">Pendekatan</a>
+      <a href="#layanan"    class="nav-link text-[.8125rem] font-medium">Layanan &amp; biaya</a>
+      <a href="#hasil"      class="nav-link text-[.8125rem] font-medium">Hasil perawatan</a>
+      <a href="#dokter"     class="nav-link text-[.8125rem] font-medium">Dokter</a>
+      <a href="#lokasi"     class="nav-link text-[.8125rem] font-medium">Lokasi</a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <a href="tel:+62000000000" class="nav-tel tnum hidden text-[.8125rem] font-semibold tracking-tight sm:block">[021] 0000&nbsp;0000</a>
+      <a href="https://wa.me/62000000000?text=Halo%20Padma%20Dental%2C%20saya%20mau%20tanya%20soal%20perawatan%20gigi."
+         class="nav-cta rounded-full px-4 py-2 text-[.8125rem] font-semibold transition-colors">
+        Chat WhatsApp
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ══ HERO — foto satu layar penuh, teks di atasnya ══ -->
+  <section id="hero" class="hero relative isolate flex items-center overflow-hidden">
+    <img src="img/hero-klinik.jpg" width="2000" height="1250"
+         alt="Ruang perawatan Padma Dental Studio — kursi dental, meja kerja kayu, dan jendela besar yang membuat ruangan terang"
+         fetchpriority="high" decoding="async"
+         class="absolute inset-0 -z-10 h-full w-full object-cover">
+    <div class="hero-scrim absolute inset-0 -z-10"></div>
+
+    <div class="mx-auto w-full max-w-shell px-5 pb-44 pt-28 sm:px-8 lg:px-12 lg:pb-40 lg:pt-32">
+      <div class="max-w-3xl text-white">
+        <p class="eyebrow text-white/65" data-reveal>Klinik gigi · Jakarta Selatan · sejak 2016</p>
+
+        <h1 class="font-display mt-6 text-[2.75rem] font-medium leading-[1.02] sm:text-[4rem] lg:text-[5rem] balance" data-reveal>
+          Kami tahu kamu sudah menunda ini
+          <span class="italic text-[#8FCBEF]">bertahun&#8209;tahun.</span>
+        </h1>
+
+        <p class="mt-8 max-w-xl text-[1.0625rem] leading-relaxed text-white/80 sm:text-lg" data-reveal>
+          Padma Dental Studio dibangun untuk pasien yang takut kursi dokter gigi.
+          Setiap langkah dijelaskan sebelum kami menyentuh apa pun — termasuk
+          berapa biayanya, sebelum tindakan dimulai.
+        </p>
+
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4" data-reveal>
+          <a href="#pendekatan" class="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-[.9375rem] font-semibold text-brand transition-transform duration-200 hover:-translate-y-0.5">
+            Lihat cara kerja kami
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#lokasi" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/45 px-7 py-3.5 text-[.9375rem] font-semibold text-white transition-colors hover:border-white hover:bg-white/10">
+            Jam praktik &amp; lokasi
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Strip fakta menempel di dasar hero, di atas foto -->
+    <div class="absolute inset-x-0 bottom-0 border-t border-white/20">
+      <div class="mx-auto max-w-shell px-5 sm:px-8 lg:px-12">
+        <dl class="grid grid-cols-2 gap-y-6 py-6 text-white lg:grid-cols-4 lg:py-7">
+          <div class="border-r border-white/20 pr-4 lg:pr-8">
+            <dt class="font-display tnum text-[1.5rem] font-medium leading-none lg:text-[1.75rem]">2016</dt>
+            <dd class="mt-2 text-[.75rem] leading-snug text-white/65">Tahun klinik mulai praktik</dd>
+          </div>
+          <div class="pl-4 lg:border-r lg:border-white/20 lg:pl-8 lg:pr-8">
+            <dt class="font-display tnum text-[1.5rem] font-medium leading-none lg:text-[1.75rem]">4.100+</dt>
+            <dd class="mt-2 text-[.75rem] leading-snug text-white/65">Pasien yang sudah ditangani</dd>
+          </div>
+          <div class="border-r border-white/20 pr-4 lg:pl-8 lg:pr-8">
+            <dt class="font-display text-[1.5rem] font-medium leading-none lg:text-[1.75rem]">Kelas&nbsp;B</dt>
+            <dd class="mt-2 text-[.75rem] leading-snug text-white/65">Standar autoclave sterilisasi alat</dd>
+          </div>
+          <div class="pl-4 lg:pl-8">
+            <dt class="font-display text-[1.5rem] font-medium leading-none lg:text-[1.75rem]">Tertulis</dt>
+            <dd class="mt-2 text-[.75rem] leading-snug text-white/65">Estimasi biaya keluar sebelum tindakan</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 01 · PENDEKATAN — keberatan → jawaban, bukan kartu fitur ══ -->
+  <section id="pendekatan" class="bg-mist">
+    <div class="mx-auto max-w-shell px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-32">
+      <div class="grid gap-14 lg:grid-cols-12 lg:gap-16">
+
+        <div class="lg:col-span-5">
+          <p class="numeral" aria-hidden="true" data-reveal>01</p>
+          <p class="eyebrow mt-2 text-inksoft" data-reveal>Pendekatan</p>
+          <h2 class="font-display mt-5 text-[2rem] font-medium leading-[1.1] sm:text-[2.5rem] balance" data-reveal>
+            Empat alasan orang batal datang. Kami urus satu per satu.
+          </h2>
+          <p class="mt-5 max-w-sm text-[.9375rem] leading-relaxed text-inksoft" data-reveal>
+            Bukan janji manis. Ini prosedur tetap yang berlaku untuk semua pasien,
+            di setiap kunjungan.
+          </p>
+
+          <div class="frame zoom mt-10 aspect-[4/5] rounded-[2px] sm:aspect-[3/2] lg:aspect-[4/5]" data-reveal>
+            <img src="img/hero-konsultasi.jpg" width="1200" height="1500"
+                 alt="Dokter gigi menjelaskan rencana perawatan dengan model rahang kepada pasien yang duduk tenang di kursi perawatan"
+                 loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <ol class="rule">
+            <li class="rule flex flex-col gap-4 py-8 sm:flex-row sm:gap-10 sm:py-10" data-reveal>
+              <span class="font-display tnum shrink-0 text-[.875rem] font-semibold text-accent sm:pt-1.5">01</span>
+              <div>
+                <h3 class="font-display text-[1.375rem] font-medium leading-snug sm:text-[1.5rem]">&ldquo;Takut sakit.&rdquo;</h3>
+                <p class="mt-3 max-w-xl text-[.9375rem] leading-relaxed text-inksoft">
+                  Anestesi topikal dioleskan dulu sebelum jarum masuk, jadi suntikannya
+                  tidak terasa. Kamu boleh angkat tangan kapan saja dan kami berhenti —
+                  ini bukan basa-basi, ini instruksi tetap ke semua dokter kami.
+                </p>
+              </div>
+            </li>
+            <li class="rule flex flex-col gap-4 py-8 sm:flex-row sm:gap-10 sm:py-10" data-reveal>
+              <span class="font-display tnum shrink-0 text-[.875rem] font-semibold text-accent sm:pt-1.5">02</span>
+              <div>
+                <h3 class="font-display text-[1.375rem] font-medium leading-snug sm:text-[1.5rem]">&ldquo;Takut kaget lihat tagihan.&rdquo;</h3>
+                <p class="mt-3 max-w-xl text-[.9375rem] leading-relaxed text-inksoft">
+                  Estimasi tertulis keluar sebelum tindakan dimulai, lengkap sampai
+                  jumlah kunjungan. Kalau di tengah jalan ada temuan baru, kami berhenti
+                  dan tanya dulu — tidak ada tindakan tambahan yang muncul di struk.
+                </p>
+              </div>
+            </li>
+            <li class="rule flex flex-col gap-4 py-8 sm:flex-row sm:gap-10 sm:py-10" data-reveal>
+              <span class="font-display tnum shrink-0 text-[.875rem] font-semibold text-accent sm:pt-1.5">03</span>
+              <div>
+                <h3 class="font-display text-[1.375rem] font-medium leading-snug sm:text-[1.5rem]">&ldquo;Malu, gigi saya sudah parah.&rdquo;</h3>
+                <p class="mt-3 max-w-xl text-[.9375rem] leading-relaxed text-inksoft">
+                  Gigi berlubang belasan itu hal biasa buat kami — separuh pasien baru
+                  datang dengan kondisi serupa. Tidak ada ceramah, tidak ada
+                  &ldquo;kok dibiarkan sampai begini&rdquo;. Kami mulai dari yang paling mendesak.
+                </p>
+              </div>
+            </li>
+            <li class="flex flex-col gap-4 py-8 sm:flex-row sm:gap-10 sm:py-10" data-reveal>
+              <span class="font-display tnum shrink-0 text-[.875rem] font-semibold text-accent sm:pt-1.5">04</span>
+              <div>
+                <h3 class="font-display text-[1.375rem] font-medium leading-snug sm:text-[1.5rem]">&ldquo;Tidak paham saya dikerjakan apa.&rdquo;</h3>
+                <p class="mt-3 max-w-xl text-[.9375rem] leading-relaxed text-inksoft">
+                  Foto intraoral ditampilkan di layar tepat di depan kursimu. Kamu lihat
+                  sendiri kondisi gigimu, dokter menunjuk bagian mana yang bermasalah,
+                  baru kamu putuskan mau lanjut atau pikir-pikir dulu.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 02 · LAYANAN — daftar bertarif, bukan tiga kartu ══ -->
+  <section id="layanan">
+    <div class="mx-auto max-w-shell px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-32">
+      <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+
+        <div class="lg:col-span-4">
+          <p class="numeral" aria-hidden="true" data-reveal>02</p>
+          <p class="eyebrow mt-2 text-inksoft" data-reveal>Layanan &amp; biaya</p>
+          <h2 class="font-display mt-5 text-[2rem] font-medium leading-[1.1] sm:text-[2.5rem] balance" data-reveal>
+            Harga kami taruh di halaman depan.
+          </h2>
+          <p class="mt-5 max-w-sm text-[.9375rem] leading-relaxed text-inksoft" data-reveal>
+            Angka di bawah adalah biaya mulai, sudah termasuk konsultasi awal.
+            Biaya final tergantung kondisi gigi dan akan kami tuliskan sebelum
+            tindakan — tidak ada yang ditambahkan diam-diam.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8">
+          <div class="rule" data-reveal>
+            <!-- Baris layanan: nama + keterangan singkat, harga rata kanan -->
+            <div class="svc rule flex items-baseline justify-between gap-6 py-6 sm:py-7">
+              <div>
+                <h3 class="font-display text-[1.1875rem] font-medium leading-snug sm:text-[1.3125rem]">Pemeriksaan &amp; rencana perawatan</h3>
+                <p class="mt-1.5 text-[.8125rem] text-inksoft">Foto intraoral + rencana tertulis · 30 menit</p>
+              </div>
+              <p class="tnum shrink-0 text-[.9375rem] font-semibold sm:text-base">Rp&nbsp;150rb</p>
+            </div>
+
+            <div class="svc rule flex items-baseline justify-between gap-6 py-6 sm:py-7">
+              <div>
+                <h3 class="font-display text-[1.1875rem] font-medium leading-snug sm:text-[1.3125rem]">Scaling &mdash; bersih karang gigi</h3>
+                <p class="mt-1.5 text-[.8125rem] text-inksoft">Ultrasonic + polishing · 45&ndash;60 menit</p>
+              </div>
+              <p class="tnum shrink-0 text-[.9375rem] font-semibold sm:text-base">Rp&nbsp;350rb</p>
+            </div>
+
+            <div class="svc rule flex items-baseline justify-between gap-6 py-6 sm:py-7">
+              <div>
+                <h3 class="font-display text-[1.1875rem] font-medium leading-snug sm:text-[1.3125rem]">Tambal gigi komposit</h3>
+                <p class="mt-1.5 text-[.8125rem] text-inksoft">Sewarna gigi asli · selesai sekali kunjungan</p>
+              </div>
+              <p class="tnum shrink-0 text-[.9375rem] font-semibold sm:text-base">Rp&nbsp;400rb</p>
+            </div>
+
+            <div class="svc rule flex items-baseline justify-between gap-6 py-6 sm:py-7">
+              <div>
+                <h3 class="font-display text-[1.1875rem] font-medium leading-snug sm:text-[1.3125rem]">Perawatan saluran akar</h3>
+                <p class="mt-1.5 text-[.8125rem] text-inksoft">Ditangani spesialis konservasi · 2&ndash;3 kunjungan</p>
+              </div>
+              <p class="tnum shrink-0 text-[.9375rem] font-semibold sm:text-base">Rp&nbsp;1,5jt</p>
+            </div>
+
+            <div class="svc rule flex items-baseline justify-between gap-6 py-6 sm:py-7">
+              <div>
+                <h3 class="font-display text-[1.1875rem] font-medium leading-snug sm:text-[1.3125rem]">Odontektomi &mdash; cabut gigi bungsu</h3>
+                <p class="mt-1.5 text-[.8125rem] text-inksoft">Bedah minor oleh spesialis bedah mulut · dengan rontgen</p>
+              </div>
+              <p class="tnum shrink-0 text-[.9375rem] font-semibold sm:text-base">Rp&nbsp;2,5jt</p>
+            </div>
+
+            <div class="svc flex items-baseline justify-between gap-6 py-6 sm:py-7">
+              <div>
+                <h3 class="font-display text-[1.1875rem] font-medium leading-snug sm:text-[1.3125rem]">Veneer &amp; bleaching</h3>
+                <p class="mt-1.5 text-[.8125rem] text-inksoft">Simulasi warna dulu sebelum dikerjakan</p>
+              </div>
+              <p class="tnum shrink-0 text-[.9375rem] font-semibold sm:text-base">Rp&nbsp;1,2jt<span class="font-normal text-inksoft">/gigi</span></p>
+            </div>
+          </div>
+
+          <p class="mt-7 border-l-2 border-accent/50 pl-4 text-[.8125rem] leading-relaxed text-inksoft" data-reveal>
+            Klinik melayani pembayaran cicilan 0% untuk perawatan di atas Rp&nbsp;3&nbsp;juta,
+            dan menerima reimbursement asuransi <span class="text-ink">[DAFTAR PARTNER ASURANSI]</span>.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ BAND PERNYATAAN — foto lebar + scrim, teks di kanan ══ -->
+  <section class="relative isolate overflow-hidden">
+    <img src="img/band-konsultasi.jpg" width="1800" height="900"
+         alt="Dokter gigi menunjukkan model rahang sambil menjelaskan tindakan kepada pasien di kursi perawatan"
+         loading="lazy" decoding="async"
+         class="absolute inset-0 -z-10 h-full w-full object-cover">
+    <div class="band-scrim absolute inset-0 -z-10"></div>
+
+    <div class="mx-auto max-w-shell px-5 py-24 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
+      <div class="ml-auto max-w-xl text-white">
+        <p class="eyebrow text-white/60" data-reveal>Prosedur tetap</p>
+        <p class="font-display mt-6 text-[1.875rem] font-medium leading-[1.18] sm:text-[2.5rem] balance" data-reveal>
+          Kamu boleh angkat tangan kapan saja, dan kami berhenti.
+        </p>
+        <p class="mt-6 text-[.9375rem] leading-relaxed text-white/75" data-reveal>
+          Ini bukan kalimat manis untuk brosur. Setiap dokter di Padma terikat
+          instruksi yang sama: begitu tangan pasien terangkat, alat turun dan
+          tindakan berhenti — tanpa perlu penjelasan, tanpa dibujuk untuk lanjut.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 03 · HASIL — before/after di band navy ══ -->
+  <section id="hasil" class="bg-brand text-white">
+    <div class="mx-auto max-w-shell px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-32">
+
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="numeral numeral-light" aria-hidden="true" data-reveal>03</p>
+          <p class="eyebrow mt-2 text-sky/90" data-reveal>Hasil perawatan</p>
+          <h2 class="font-display mt-5 max-w-xl text-[2rem] font-medium leading-[1.1] sm:text-[2.5rem] balance" data-reveal>
+            Foto pasien kami sendiri. Bukan foto katalog.
+          </h2>
+        </div>
+        <p class="max-w-xs text-[.875rem] leading-relaxed text-sky" data-reveal>
+          Semua ditampilkan atas izin tertulis pasien yang bersangkutan.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-9">
+
+        <figure data-reveal>
+          <!-- FOTO ILUSTRASI. Wajib diganti dengan dokumentasi kasus asli milik klinik
+               + izin tertulis pasien sebelum halaman ini dipublikasikan. -->
+          <div class="grid grid-cols-2 gap-px bg-white/25">
+            <div class="frame zoom ba aspect-square border-0" data-ba="Sebelum">
+              <img src="img/hasil-1-sebelum.jpg" width="560" height="560"
+                   alt="Gigi depan pasien difoto dari dekat menggunakan retraktor pipi sebelum perawatan"
+                   loading="lazy" decoding="async">
+            </div>
+            <div class="frame zoom ba aspect-square border-0" data-ba="Sesudah">
+              <img src="img/hasil-1-sesudah.jpg" width="560" height="560"
+                   alt="Senyum pasien dari dekat setelah celah antar gigi depan ditutup dengan komposit"
+                   loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption class="mt-5">
+            <h3 class="font-display text-[1.1875rem] font-medium">Penutupan celah gigi depan</h3>
+            <p class="mt-1.5 text-[.8125rem] text-sky">Komposit langsung · selesai 1 kunjungan · 90 menit</p>
+          </figcaption>
+        </figure>
+
+        <figure data-reveal>
+          <!-- FOTO ILUSTRASI — lihat catatan di atas. -->
+          <div class="grid grid-cols-2 gap-px bg-white/25">
+            <div class="frame zoom ba aspect-square border-0" data-ba="Sebelum">
+              <img src="img/hasil-2-sebelum.jpg" width="560" height="560"
+                   alt="Pemeriksaan gigi dari dekat memakai kaca mulut dan sonde sebelum scaling"
+                   loading="lazy" decoding="async">
+            </div>
+            <div class="frame zoom ba aspect-square border-0" data-ba="Sesudah">
+              <img src="img/hasil-2-sesudah.jpg" width="560" height="560"
+                   alt="Senyum pasien dari dekat setelah karang gigi dibersihkan dan gigi dipoles"
+                   loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption class="mt-5">
+            <h3 class="font-display text-[1.1875rem] font-medium">Karang gigi perokok 8 tahun</h3>
+            <p class="mt-1.5 text-[.8125rem] text-sky">Scaling + polishing · 1 kunjungan · 75 menit</p>
+          </figcaption>
+        </figure>
+
+        <figure class="sm:col-span-2 lg:col-span-1" data-reveal>
+          <!-- FOTO ILUSTRASI — lihat catatan di atas. -->
+          <div class="grid grid-cols-2 gap-px bg-white/25">
+            <div class="frame zoom ba aspect-square border-0" data-ba="Sebelum">
+              <img src="img/hasil-3-sebelum.jpg" width="560" height="560"
+                   alt="Tangan bersarung tangan memeriksa gigi rahang atas pasien sebelum pemasangan veneer"
+                   loading="lazy" decoding="async">
+            </div>
+            <div class="frame zoom ba aspect-square border-0" data-ba="Sesudah">
+              <img src="img/hasil-3-sesudah.jpg" width="560" height="560"
+                   alt="Deretan gigi rahang atas dari dekat setelah enam gigi dipasangi veneer"
+                   loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption class="mt-5">
+            <h3 class="font-display text-[1.1875rem] font-medium">Veneer 6 gigi rahang atas</h3>
+            <p class="mt-1.5 text-[.8125rem] text-sky">Simulasi warna dulu · 2 kunjungan</p>
+          </figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 04 · DOKTER — baris berjenjang, tidak rata ══ -->
+  <section id="dokter">
+    <div class="mx-auto max-w-shell px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-32">
+
+      <div class="max-w-2xl">
+        <p class="numeral" aria-hidden="true" data-reveal>04</p>
+        <p class="eyebrow mt-2 text-inksoft" data-reveal>Dokter</p>
+        <h2 class="font-display mt-5 text-[2rem] font-medium leading-[1.1] sm:text-[2.5rem] balance" data-reveal>
+          Kamu akan tahu siapa yang menangani, sebelum datang.
+        </h2>
+        <p class="mt-5 text-[.9375rem] leading-relaxed text-inksoft" data-reveal>
+          Nomor STR setiap dokter kami cantumkan supaya bisa dicek sendiri
+          di situs Konsil Kedokteran Indonesia.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-7">
+
+        <article data-reveal>
+          <div class="frame zoom aspect-[4/5] rounded-[2px]">
+            <img src="img/dokter-1.jpg" width="640" height="800"
+                 alt="Potret dokter gigi umum Padma Dental Studio mengenakan jas putih, berdiri di depan latar polos"
+                 loading="lazy" decoding="async">
+          </div>
+          <h3 class="font-display mt-5 text-[1.25rem] font-medium">drg. <span class="text-inksoft">[NAMA]</span></h3>
+          <p class="mt-1 text-[.8125rem] font-semibold text-accent">Dokter gigi umum</p>
+          <p class="mt-2.5 text-[.875rem] leading-relaxed text-inksoft">
+            Menangani perawatan restoratif harian dan pasien dengan dental anxiety berat.
+          </p>
+          <p class="eyebrow mt-3 text-inksoft">STR [NOMOR]</p>
+        </article>
+
+        <article class="sm:mt-14" data-reveal>
+          <div class="frame zoom aspect-[4/5] rounded-[2px]">
+            <img src="img/dokter-2.jpg" width="640" height="800"
+                 alt="Potret spesialis konservasi gigi Padma Dental Studio mengenakan jas putih di depan latar polos"
+                 loading="lazy" decoding="async">
+          </div>
+          <h3 class="font-display mt-5 text-[1.25rem] font-medium">drg. <span class="text-inksoft">[NAMA]</span>, Sp.KG</h3>
+          <p class="mt-1 text-[.8125rem] font-semibold text-accent">Spesialis konservasi gigi</p>
+          <p class="mt-2.5 text-[.875rem] leading-relaxed text-inksoft">
+            Perawatan saluran akar dan penyelamatan gigi yang sudah divonis harus dicabut.
+          </p>
+          <p class="eyebrow mt-3 text-inksoft">STR [NOMOR]</p>
+        </article>
+
+        <article class="sm:mt-7" data-reveal>
+          <div class="frame zoom aspect-[4/5] rounded-[2px]">
+            <img src="img/dokter-3.jpg" width="640" height="800"
+                 alt="Potret spesialis bedah mulut Padma Dental Studio mengenakan jas putih di depan latar polos"
+                 loading="lazy" decoding="async">
+          </div>
+          <h3 class="font-display mt-5 text-[1.25rem] font-medium">drg. <span class="text-inksoft">[NAMA]</span>, Sp.BM</h3>
+          <p class="mt-1 text-[.8125rem] font-semibold text-accent">Spesialis bedah mulut</p>
+          <p class="mt-2.5 text-[.875rem] leading-relaxed text-inksoft">
+            Odontektomi gigi bungsu impaksi dan bedah minor rongga mulut.
+          </p>
+          <p class="eyebrow mt-3 text-inksoft">STR [NOMOR]</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 05 · CERITA PASIEN — kutipan berbeda bobot, bukan carousel ══ -->
+  <section class="bg-mist">
+    <div class="mx-auto max-w-shell px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-32">
+
+      <p class="numeral" aria-hidden="true" data-reveal>05</p>
+      <p class="eyebrow mt-2 text-inksoft" data-reveal>Cerita pasien</p>
+
+      <div class="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-14">
+
+        <!-- Kutipan utama, dibuat lebih besar -->
+        <blockquote class="lg:col-span-7" data-reveal>
+          <p class="font-display text-[1.5rem] font-medium leading-[1.32] sm:text-[1.875rem] lg:text-[2.125rem] balance">
+            &ldquo;Delapan tahun saya tidak berani ke dokter gigi. Yang bikin saya
+            akhirnya duduk di kursi itu bukan promo &mdash; tapi karena dokternya
+            menunjukkan foto gigi saya di layar dan bilang, &lsquo;ini bisa
+            ditunda, ini tidak.&rsquo; Saya jadi tahu harus mulai dari mana.&rdquo;
+          </p>
+          <footer class="mt-7 flex items-center gap-4">
+            <!-- FOTO & KUTIPAN ILUSTRASI. Ganti dengan testimoni asli + izin pasien. -->
+            <img src="img/pasien-1.jpg" width="120" height="120" alt="" aria-hidden="true"
+                 loading="lazy" decoding="async" class="h-12 w-12 shrink-0 rounded-full object-cover">
+            <div>
+              <p class="text-[.875rem] font-semibold">[NAMA PASIEN]</p>
+              <p class="text-[.8125rem] text-inksoft">Perawatan saluran akar &amp; 4 tambalan · 2024</p>
+            </div>
+          </footer>
+        </blockquote>
+
+        <div class="grid gap-8 lg:col-span-5 lg:gap-9">
+          <blockquote class="rule pt-8 lg:border-t-0 lg:pt-0" data-reveal>
+            <p class="text-[.9375rem] leading-relaxed text-inksoft">
+              &ldquo;Saya tanya harga sebelum datang, dijawab langsung angkanya lewat WhatsApp,
+              dan pas bayar memang segitu. Sepele, tapi jarang.&rdquo;
+            </p>
+            <footer class="mt-4 flex items-center gap-3">
+              <img src="img/pasien-2.jpg" width="120" height="120" alt="" aria-hidden="true"
+                   loading="lazy" decoding="async" class="h-9 w-9 shrink-0 rounded-full object-cover">
+              <div>
+                <p class="text-[.8125rem] font-semibold">[NAMA PASIEN]</p>
+                <p class="text-[.75rem] text-inksoft">Odontektomi · 2025</p>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="rule pt-8" data-reveal>
+            <p class="text-[.9375rem] leading-relaxed text-inksoft">
+              &ldquo;Anak saya biasanya nangis dari ruang tunggu. Di sini dia dibiarkan pegang
+              alatnya dulu sebelum diperiksa. Kunjungan kedua dia jalan sendiri masuk.&rdquo;
+            </p>
+            <footer class="mt-4 flex items-center gap-3">
+              <img src="img/pasien-3.jpg" width="120" height="120" alt="" aria-hidden="true"
+                   loading="lazy" decoding="async" class="h-9 w-9 shrink-0 rounded-full object-cover">
+              <div>
+                <p class="text-[.8125rem] font-semibold">[NAMA PASIEN]</p>
+                <p class="text-[.75rem] text-inksoft">Tambal gigi anak · 2025</p>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 06 · LOKASI & JAM ══ -->
+  <section id="lokasi">
+    <div class="mx-auto max-w-shell px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-32">
+      <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+
+        <div class="lg:col-span-5">
+          <p class="numeral" aria-hidden="true" data-reveal>06</p>
+          <p class="eyebrow mt-2 text-inksoft" data-reveal>Lokasi &amp; jam praktik</p>
+          <h2 class="font-display mt-5 text-[2rem] font-medium leading-[1.1] sm:text-[2.5rem] balance" data-reveal>
+            Datang tanpa janji juga bisa, tapi antre.
+          </h2>
+
+          <div class="mt-9 space-y-7" data-reveal>
+            <div>
+              <p class="eyebrow text-inksoft">Alamat</p>
+              <p class="mt-2 text-[.9375rem] leading-relaxed">
+                <span class="text-inksoft">[ALAMAT LENGKAP KLINIK]</span><br>
+                Jakarta Selatan, DKI Jakarta <span class="text-inksoft">[KODE POS]</span>
+              </p>
+              <p class="mt-2 text-[.8125rem] text-inksoft">Parkir mobil tersedia · 6 menit jalan kaki dari <span class="text-ink">[STASIUN/HALTE]</span></p>
+            </div>
+
+            <div>
+              <p class="eyebrow text-inksoft">Jam praktik</p>
+              <dl class="mt-3 max-w-xs">
+                <div class="rule flex items-baseline justify-between py-2.5">
+                  <dt class="text-[.875rem]">Senin &ndash; Jumat</dt>
+                  <dd class="tnum text-[.875rem] font-semibold">09.00 &ndash; 20.00</dd>
+                </div>
+                <div class="rule flex items-baseline justify-between py-2.5">
+                  <dt class="text-[.875rem]">Sabtu</dt>
+                  <dd class="tnum text-[.875rem] font-semibold">09.00 &ndash; 17.00</dd>
+                </div>
+                <div class="rule flex items-baseline justify-between py-2.5">
+                  <dt class="text-[.875rem] text-inksoft">Minggu &amp; libur nasional</dt>
+                  <dd class="text-[.875rem] font-semibold text-inksoft">Tutup</dd>
+                </div>
+              </dl>
+              <p class="mt-3 max-w-xs text-[.8125rem] leading-relaxed text-inksoft">
+                Dokter spesialis praktik di jadwal tertentu — konfirmasi lewat WhatsApp
+                kalau butuh perawatan saluran akar atau odontektomi.
+              </p>
+            </div>
+
+            <div>
+              <p class="eyebrow text-inksoft">Kontak</p>
+              <div class="mt-2.5 flex flex-wrap gap-3">
+                <a href="https://wa.me/62000000000?text=Halo%20Padma%20Dental%2C%20saya%20mau%20tanya%20jadwal%20praktik."
+                   class="rounded-full bg-brand px-5 py-2.5 text-[.875rem] font-semibold text-white transition-colors hover:bg-brand2">WhatsApp</a>
+                <a href="tel:+62000000000"
+                   class="tnum rounded-full border border-ink/20 px-5 py-2.5 text-[.875rem] font-semibold transition-colors hover:border-ink/45">[021] 0000 0000</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7" data-reveal>
+          <!-- Ganti parameter `q=` dengan alamat asli klinik saat serah terima -->
+          <div class="frame aspect-[4/3] rounded-[2px] lg:aspect-[16/13]">
+            <iframe title="Peta lokasi Padma Dental Studio di Jakarta Selatan"
+                    src="https://www.google.com/maps?q=Kebayoran+Baru,+Jakarta+Selatan&amp;output=embed"
+                    loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                    class="h-full w-full border-0"></iframe>
+          </div>
+          <div class="mt-6 grid gap-6 sm:grid-cols-2">
+            <div class="frame zoom aspect-[3/2] rounded-[2px]">
+              <img src="img/klinik-tampak-depan.jpg" width="720" height="480"
+                   alt="Fasad Padma Dental Studio dilihat dari jalan pada siang hari"
+                   loading="lazy" decoding="async">
+            </div>
+            <div class="frame zoom aspect-[3/2] rounded-[2px]">
+              <img src="img/ruang-tunggu.jpg" width="720" height="480"
+                   alt="Ruang tunggu Padma Dental Studio dengan kursi berjajar dan pencahayaan terang"
+                   loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 07 · FAQ ══ -->
+  <section class="bg-mist">
+    <div class="mx-auto max-w-shell px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+      <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+
+        <div class="lg:col-span-4">
+          <p class="numeral" aria-hidden="true" data-reveal>07</p>
+          <p class="eyebrow mt-2 text-inksoft" data-reveal>Pertanyaan yang sering masuk</p>
+          <h2 class="font-display mt-5 text-[2rem] font-medium leading-[1.1] sm:text-[2.25rem] balance" data-reveal>
+            Sebelum kamu chat.
+          </h2>
+        </div>
+
+        <div class="lg:col-span-8">
+          <div class="rule" data-reveal>
+
+            <details class="rule group py-5">
+              <summary class="flex items-start justify-between gap-6">
+                <h3 class="font-display text-[1.0625rem] font-medium leading-snug sm:text-[1.1875rem]">Saya sudah bertahun-tahun tidak ke dokter gigi. Harus mulai dari mana?</h3>
+                <svg class="faq-plus mt-1 shrink-0 text-accent" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </summary>
+              <p class="mt-3 max-w-2xl pr-8 text-[.9375rem] leading-relaxed text-inksoft">
+                Dari pemeriksaan Rp&nbsp;150rb. Kami foto seluruh kondisi gigi, lalu susun
+                rencana perawatan bertahap dengan urutan prioritas — mana yang harus
+                sekarang, mana yang masih bisa menunggu 6 bulan. Kamu tidak wajib
+                langsung ambil semuanya.
+              </p>
+            </details>
+
+            <details class="rule group py-5">
+              <summary class="flex items-start justify-between gap-6">
+                <h3 class="font-display text-[1.0625rem] font-medium leading-snug sm:text-[1.1875rem]">Apakah menerima BPJS?</h3>
+                <svg class="faq-plus mt-1 shrink-0 text-accent" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </summary>
+              <p class="mt-3 max-w-2xl pr-8 text-[.9375rem] leading-relaxed text-inksoft">
+                <span class="text-ink">[JAWABAN — KONFIRMASI KE KLINIK]</span> Untuk asuransi swasta,
+                kami sediakan kuitansi dan surat keterangan tindakan untuk proses reimbursement.
+              </p>
+            </details>
+
+            <details class="rule group py-5">
+              <summary class="flex items-start justify-between gap-6">
+                <h3 class="font-display text-[1.0625rem] font-medium leading-snug sm:text-[1.1875rem]">Berapa lama biasanya menunggu kalau datang tanpa janji?</h3>
+                <svg class="faq-plus mt-1 shrink-0 text-accent" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </summary>
+              <p class="mt-3 max-w-2xl pr-8 text-[.9375rem] leading-relaxed text-inksoft">
+                Rata-rata 20&ndash;40 menit di hari kerja, dan bisa lebih lama di Sabtu pagi.
+                Kirim pesan WhatsApp sebelum berangkat, kami balas kondisi antrean saat itu.
+              </p>
+            </details>
+
+            <details class="rule group py-5">
+              <summary class="flex items-start justify-between gap-6">
+                <h3 class="font-display text-[1.0625rem] font-medium leading-snug sm:text-[1.1875rem]">Anak umur 4 tahun bisa ditangani di sini?</h3>
+                <svg class="faq-plus mt-1 shrink-0 text-accent" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </summary>
+              <p class="mt-3 max-w-2xl pr-8 text-[.9375rem] leading-relaxed text-inksoft">
+                Bisa. Kunjungan pertama anak sengaja kami buat tanpa tindakan — hanya
+                kenalan dengan ruangan dan alat, supaya kunjungan berikutnya tidak jadi trauma.
+              </p>
+            </details>
+
+            <details class="group py-5">
+              <summary class="flex items-start justify-between gap-6">
+                <h3 class="font-display text-[1.0625rem] font-medium leading-snug sm:text-[1.1875rem]">Bagaimana kalau di tengah perawatan saya minta berhenti?</h3>
+                <svg class="faq-plus mt-1 shrink-0 text-accent" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </summary>
+              <p class="mt-3 max-w-2xl pr-8 text-[.9375rem] leading-relaxed text-inksoft">
+                Kami berhenti. Kalau tindakannya sudah telanjur dimulai, dokter akan
+                mengamankan kondisinya dulu supaya aman ditinggal, lalu dilanjutkan di
+                kunjungan berikutnya tanpa biaya konsultasi tambahan.
+              </p>
+            </details>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CTA PENUTUP — foto lebar + scrim, teks di kiri ══ -->
+  <section class="relative isolate overflow-hidden">
+    <img src="img/cta-klinik.jpg" width="1800" height="900"
+         alt="Ruang perawatan Padma Dental Studio yang bersih dengan kursi dental dan dinding putih"
+         loading="lazy" decoding="async"
+         class="absolute inset-0 -z-10 h-full w-full object-cover">
+    <div class="cta-scrim absolute inset-0 -z-10"></div>
+
+    <div class="mx-auto max-w-shell px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+      <div class="grid items-end gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-7">
+          <h2 class="font-display text-[2rem] font-medium leading-[1.1] text-white sm:text-[2.75rem] balance" data-reveal>
+            Kalau belum siap datang, tanya dulu saja.
+          </h2>
+          <p class="mt-5 max-w-lg text-[.9375rem] leading-relaxed text-white/80" data-reveal>
+            Kirim foto gigimu lewat WhatsApp. Dokter kami balas perkiraan tindakan dan
+            kisaran biayanya, tanpa biaya dan tanpa kewajiban datang.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end" data-reveal>
+          <a href="https://wa.me/62000000000?text=Halo%20Padma%20Dental%2C%20saya%20mau%20konsultasi%20lewat%20foto%20dulu."
+             class="rounded-full bg-white px-7 py-3.5 text-[.9375rem] font-semibold text-brand transition-transform duration-200 hover:-translate-y-0.5">
+            Konsultasi lewat WhatsApp
+          </a>
+          <a href="tel:+62000000000"
+             class="tnum rounded-full border border-white/45 px-7 py-3.5 text-[.9375rem] font-semibold text-white transition-colors hover:border-white hover:bg-white/10">
+            [021] 0000 0000
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══ FOOTER ══ -->
+<footer class="bg-ink text-white/70">
+  <div class="mx-auto max-w-shell px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+
+      <div class="lg:col-span-5">
+        <div class="flex items-center gap-2.5 text-white">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 3c3.4 4.2 5.1 8.3 5.1 12.3 0 5.3-2.4 9.6-5.1 13.7-2.7-4.1-5.1-8.4-5.1-13.7C10.9 11.3 12.6 7.2 16 3Z" fill="#FFFFFF"/>
+            <path d="M16 10.5c2.6 2.2 4 4.6 4 7.1 0 3.2-1.6 6-4 9-2.4-3-4-5.8-4-9 0-2.5 1.4-4.9 4-7.1Z" fill="#4EA8DE"/>
+          </svg>
+          <span class="font-display text-[1.0625rem] font-semibold">Padma Dental Studio</span>
+        </div>
+        <p class="mt-4 max-w-xs text-[.875rem] leading-relaxed">
+          Klinik gigi Jakarta Selatan untuk pasien yang sudah lama menunda.
+          Praktik sejak 2016.
+        </p>
+      </div>
+
+      <div class="lg:col-span-3">
+        <p class="eyebrow text-white/50">Halaman</p>
+        <ul class="mt-4 space-y-2.5 text-[.875rem]">
+          <li><a href="#pendekatan" class="transition-colors hover:text-white">Pendekatan</a></li>
+          <li><a href="#layanan" class="transition-colors hover:text-white">Layanan &amp; biaya</a></li>
+          <li><a href="#hasil" class="transition-colors hover:text-white">Hasil perawatan</a></li>
+          <li><a href="#dokter" class="transition-colors hover:text-white">Dokter</a></li>
+          <li><a href="#lokasi" class="transition-colors hover:text-white">Lokasi &amp; jam</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-4">
+        <p class="eyebrow text-white/50">Kunjungi</p>
+        <address class="mt-4 not-italic text-[.875rem] leading-relaxed">
+          [ALAMAT LENGKAP KLINIK]<br>
+          Jakarta Selatan [KODE POS]<br>
+          <a href="tel:+62000000000" class="tnum mt-2 inline-block transition-colors hover:text-white">[021] 0000 0000</a><br>
+          <a href="mailto:halo@padmadental.id" class="transition-colors hover:text-white">halo@padmadental.id</a>
+        </address>
+      </div>
+
+    </div>
+
+    <div class="mt-12 flex flex-col gap-3 border-t border-white/12 pt-6 text-[.75rem] sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; <span class="tnum">2026</span> Padma Dental Studio. Izin klinik <span class="text-white/50">[NOMOR IZIN]</span>.</p>
+      <p>Dibuat oleh <a href="#" class="underline decoration-white/30 underline-offset-4 transition-colors hover:text-white">fedweb</a></p>
+    </div>
+  </div>
+</footer>
+
+<noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
+
+<script>
+(function () {
+  // Reveal saat masuk viewport — sekali jalan, tidak looping
+  var items = document.querySelectorAll('[data-reveal]');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el, i) {
+      el.style.transitionDelay = (Math.min(i % 4, 3) * 60) + 'ms';
+      io.observe(el);
+    });
+  }
+
+  // Nav transparan selama masih di atas hero, memutih setelah hero terlewat
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+  var onScroll = function () {
+    var threshold = hero ? hero.offsetHeight - 80 : 80;
+    nav.classList.toggle('nav-solid', window.scrollY > threshold);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+</script>
+
+</body>
+</html>
